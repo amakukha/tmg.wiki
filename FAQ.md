@@ -32,6 +32,10 @@ Yes, but it still relies on third-party tools, as well as a the interpreter part
 
 Strictly speaking, TMG can only compile itself only into an intermediate representation. To produce an actual executable, it requires on assembler (in case of the original TMG implementation) or C compiler (in case of this port). So TMG is not entirely self-hosting compiler.
 
+## What languages can be parsed by TMG?
+
+In 1970, Alexander Birman showed that TMG can parse all deterministic context-free languages (CFL), as well as some context-sensitive languages (non-CFL), in linear time.
+
 ## Can TMG compile ambiguous grammars?
 
 This version of TMG has some (badly documented and untested) builtins for LR-parsing which can help you parse ambiguous grammars. If you ever achieve successful parsing of an ambiguous grammar using TMG, please, let us know!
