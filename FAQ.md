@@ -12,7 +12,7 @@ The interpreter and the intermediate representation are both contained in a sing
 
 The driving table is an intermediate representation of a TMGL program. Basically, it is an array which consists of labels, [literals](https://en.wikipedia.org/wiki/Object_literal) and addresses of builtins.
 
-In the original implementation the driving table was just assembly code. In this implementation, the driving table consists of two C arrays: one for the actual code and another for labels within the first one.
+In the original implementation the driving table was just a subset of assembly code. In this implementation, the driving table consists of two C arrays: one for the actual code and another for labels within the first one.
 
 ## Can TMG produce machine code directly?
 No, TMG cannot directly produce machine code, as it can 
