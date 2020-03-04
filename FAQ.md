@@ -28,7 +28,7 @@ When you are using TMG, your TMGL program gets translated (compiled) into an int
 
 ## Can TMG compile itself? 
 
-Yes, but it still relies on third-party tools, as well as a the interpreter part being implemented not in TMG.
+Yes, but it still relies on third-party tools, as well as a the interpreter part, which is implemented not in TMG.
 
 Strictly speaking, TMG can only compile itself only into an intermediate representation. To produce an actual executable, it requires on assembler (in case of the original TMG implementation) or C compiler (in case of this port). So TMG is not entirely self-hosting compiler.
 
