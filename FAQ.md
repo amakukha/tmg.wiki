@@ -36,6 +36,6 @@ Strictly speaking, TMG can only compile itself only into an intermediate represe
 
 In 1970, Alexander Birman showed that TMG can parse all deterministic context-free languages (CFL), as well as some context-sensitive languages (non-CFL), in linear time.
 
-## Can TMG compile ambiguous grammars?
+## Can TMG parse ambiguous grammars?
 
-This version of TMG has some (badly documented and untested) builtins for LR-parsing which can help you parse ambiguous grammars. If you ever achieve successful parsing of an ambiguous grammar using TMG, please, let us know!
+This version of TMG has some (badly documented and untested) builtins for LR-parsing which can help you parse ambiguous grammars. If you achieve successful parsing of an ambiguous grammar using TMG, please, let us know!
