@@ -39,3 +39,11 @@ In 1970, Alexander Birman showed that TMG can parse all deterministic context-fr
 ## Can TMG parse ambiguous grammars?
 
 This version of TMG has some (badly documented and untested) builtins for LR-parsing which can help you parse ambiguous grammars. If you achieve successful parsing of an ambiguous grammar using TMG, please, let us know!
+
+## Why was TMG abandoned after Version 6 Unix?
+
+First of all, TMG is notoriously hard to program in and it is bad in parsing ambiguous grammars. For these reasons, Stephen Johnson was prompted to develop Yacc, a bottom-up parser generator which quickly became the primary compiler-compiler at Bell Labs. 
+
+Another reason is that, because TMG was implemented using threaded code technique, it was too slow on the old hardware. This also played to Yacc's advantage, which was much more efficient. 
+
+Finally, TMG relied on deep recursion and jumps between routines using simple GOTO logic. This port relies on tail call optimization of modern C compilers to achieve the same. But in 1970s, when Unix was being reimplemented in C before the release of Version 7, this might have been not possible yet using the available C compilers of the time. Therefore, a deeper reimplementation of TMG would have been necessary were it decided to be ported to C back then.
