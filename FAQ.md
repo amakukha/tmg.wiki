@@ -10,7 +10,7 @@ The interpreter and the intermediate representation are both contained in a sing
 
 ## What is this driving table?
 
-The driving table is an intermediate representation of a TMGL program. Basically, it is an array which consists of labels, [literals](https://en.wikipedia.org/wiki/Object_literal) and addresses of builtins.
+The driving table is an intermediate representation of a TMGL program. Basically, it is an array which consists of labels, literals and addresses of builtins.
 
 In the original implementation the driving table was just a subset of assembly code. In this implementation, the driving table consists of two C arrays: one for the actual code and another for labels within the first one.
 
@@ -28,9 +28,9 @@ When you are using TMG, your TMGL program gets translated (compiled) into an int
 
 ## Can TMG compile itself? 
 
-Yes, but it still relies on third-party tools, as well as a the interpreter part, which is implemented not in TMG.
+Yes, but it still relies on third-party tools, because the interpreter part is implemented in another language (C or assembly).
 
-Strictly speaking, TMG can only compile itself only into an intermediate representation. To produce an actual executable, it requires on assembler (in case of the original TMG implementation) or C compiler (in case of this port). So TMG is not entirely self-hosting compiler.
+Strictly speaking, TMG can only compile itself into an intermediate representation. To produce an actual executable, it requires assembler (in case of the original TMG implementation) or C compiler (in case of this port). So TMG is not an entirely self-hosting compiler.
 
 ## What languages can be parsed by TMG?
 
@@ -38,12 +38,10 @@ In 1970, Alexander Birman showed that TMG can parse all deterministic context-fr
 
 ## Can TMG parse ambiguous grammars?
 
-This version of TMG has some (badly documented and untested) builtins for LR-parsing which can help you parse ambiguous grammars. If you achieve successful parsing of an ambiguous grammar using TMG, please, let us know!
+This version of TMG has some builtins for LR-parsing which can help you parse ambiguous grammars. However, these builtins are badly documented and untested. If you achieve parsing of an ambiguous grammar using TMG, please, let us know!
 
 ## Why was TMG abandoned after Version 6 Unix?
 
-First of all, TMG is notoriously hard to program in and it is bad in parsing ambiguous grammars. For these reasons, Stephen Johnson was prompted to develop Yacc, a bottom-up parser generator which quickly became the primary compiler-compiler at Bell Labs. 
+First of all, TMG is notoriously hard to program in and it is bad in parsing ambiguous grammars. Secondly, because TMG was implemented using threaded code technique, it was too slow on the old hardware. For these reasons, Stephen Johnson was prompted to develop Yacc, a bottom-up parser generator which quickly became the primary compiler-compiler at Bell Labs. 
 
-Another reason is that, because TMG was implemented using threaded code technique, it was too slow on the old hardware. This also played to Yacc's advantage, which was much more efficient. 
-
-Finally, TMG relied on deep recursion and jumps between routines using simple GOTO logic. This port relies on tail call optimization of modern C compilers to achieve the same. But in 1970s, when Unix was being reimplemented in C before the release of Version 7, this might have been not possible yet using the available C compilers of the time. Therefore, a deeper reimplementation of TMG would have been necessary were it decided to be ported to C back then.
+Another possible reason is that it was hard to port to C at that time. TMG relied on deep recursion and jumps between routines using simple GOTO logic. This port relies on tail call optimization of modern C compilers to achieve the same. But in 1970s, when Unix was being reimplemented in C before the release of Version 7, this might have been not possible yet using the available C compilers. Therefore, a deeper reimplementation of TMG would have been necessary were it decided to be ported to C back then.
