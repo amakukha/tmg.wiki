@@ -14,12 +14,12 @@ The driving table is an intermediate representation of a TMGL program. Basically
 
 In the original implementation, the driving table was just a subset of assembly code. In this implementation, the driving table consists of two C arrays: one for the actual code and another for labels within the first one.
 
-## Can TMG produce machine code directly?
-No, TMG cannot directly produce machine code, as it can only output printable ASCII characters. 
+## Can a compiler developed in TMG produce machine code directly?
+No, TMG-based compiler cannot directly produce machine code, as it can only output printable ASCII characters. 
 
 TMG was always meant to translate one programming language to another. 
 For example, you can translate your code in a high-level programming 
-language into assembly code. Then a third-party tool is used to translate that to the machine code.
+language into assembly code. Then a third-party tool can be used to translate that to the machine code.
 
 ## How does TMG produce an executable?
 
